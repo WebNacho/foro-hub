@@ -1,13 +1,14 @@
 # ForoHub API
 
-Esta es una API REST para un foro de discusión (ForoHUb) desarrollada con Spring Boot.
+Esta es una API REST para un foro de discusión (ForoHub) desarrollada con Spring Boot. Permite a los usuarios crear y participar en discusiones sobre diversos cursos, compartir conocimientos y resolver dudas.
 
-## Funcionalidades Implementadas
+## 📋 Características Principales
 
 ### Operaciones CRUD de Tópicos:
 
 - ✅ Registrar un nuevo tópico
 - ✅ Mostrar todos los tópicos
+- ✅ Mostrar los 10 tópicos más recientes
 - ✅ Detallar un tópico específico
 - ✅ Actualizar un tópico
 - ✅ Eliminar un tópico
@@ -19,27 +20,39 @@ Esta es una API REST para un foro de discusión (ForoHUb) desarrollada con Sprin
 - ✅ Protección de endpoints
 - ✅ Registro de usuarios
 
-## Configuración de la Base de Datos
+### Gestión de Contenido:
+
+- ✅ Administración de cursos
+- ✅ Sistema de respuestas
+- ✅ Documentación API con Springdoc
+
+## 🛠️ Requisitos Previos
+
+1. Java 21
+2. MySQL
+3. Maven
+
+## ⚙️ Configuración de la Base de Datos
 
 1. Asegúrate de tener MySQL instalado y ejecutándose
 2. Crea una base de datos llamada `foro-hub-api`
 3. La aplicación se conectará automáticamente usando las credenciales configuradas en `application.properties`
 4. Las migraciones de Flyway se ejecutarán automáticamente al iniciar la aplicación
 
-## Cómo ejecutar la aplicación
+## 🚀 Cómo ejecutar la aplicación
 
 1. Clona el repositorio
 2. Asegúrate de tener Java 21 instalado
 3. Ejecuta: `./mvnw spring-boot:run`
 4. La aplicación estará disponible en `http://localhost:8080`
 
-## Endpoints de la API
+## 🔄 Flujo de Uso
 
-### Autenticación
+### 1️⃣ Registro e Inicio de Sesión
 
 #### Registrar un nuevo usuario
 
-```bash
+```http
 POST /usuarios
 Content-Type: application/json
 
