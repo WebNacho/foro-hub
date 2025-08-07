@@ -22,9 +22,10 @@ public class Respuesta {
     @ManyToOne
     @JoinColumn(name = "topico_id")
     private Topico topico;
+    @Column(name = "fechaCreacion")
     private LocalDateTime fechaCreacion = LocalDateTime.now();
-    @ManyToOne
-    @JoinColumn(name = "autor_id")
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "usuario_id")
     private Usuario autor;
     private Boolean esSolucion = false;
 

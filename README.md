@@ -1,6 +1,6 @@
 # ForoHub API
 
-Esta es una API REST para un foro de discusión desarrollada con Spring Boot.
+Esta es una API REST para un foro de discusión (ForoHUb) desarrollada con Spring Boot.
 
 ## Funcionalidades Implementadas
 
@@ -11,6 +11,13 @@ Esta es una API REST para un foro de discusión desarrollada con Spring Boot.
 - ✅ Detallar un tópico específico
 - ✅ Actualizar un tópico
 - ✅ Eliminar un tópico
+
+### Seguridad:
+
+- ✅ Autenticación con JWT
+- ✅ Contraseñas encriptadas con BCrypt
+- ✅ Protección de endpoints
+- ✅ Registro de usuarios
 
 ## Configuración de la Base de Datos
 
@@ -28,12 +35,48 @@ Esta es una API REST para un foro de discusión desarrollada con Spring Boot.
 
 ## Endpoints de la API
 
-### Tópicos
+### Autenticación
+
+#### Registrar un nuevo usuario
+
+```bash
+POST /usuarios
+Content-Type: application/json
+
+{
+    "nombre": "Juan Pérez",
+    "email": "juan@email.com",
+    "password": "password123"
+}
+```
+
+#### Iniciar sesión
+
+```bash
+POST /login
+Content-Type: application/json
+
+{
+    "email": "juan@email.com",
+    "password": "password123"
+}
+```
+
+**Respuesta:**
+
+```json
+{
+  "tokenJWT": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+}
+```
+
+### Tópicos (Requieren autenticación)
 
 #### Registrar un nuevo tópico
 
 ```bash
 POST /topicos
+Authorization: Bearer {tokenJWT}
 Content-Type: application/json
 
 {
@@ -48,18 +91,21 @@ Content-Type: application/json
 
 ```bash
 GET /topicos
+Authorization: Bearer {tokenJWT}
 ```
 
 #### Obtener un tópico específico
 
 ```bash
 GET /topicos/{id}
+Authorization: Bearer {tokenJWT}
 ```
 
 #### Actualizar un tópico
 
 ```bash
 PUT /topicos/{id}
+Authorization: Bearer {tokenJWT}
 Content-Type: application/json
 
 {
@@ -74,6 +120,7 @@ Content-Type: application/json
 
 ```bash
 DELETE /topicos/{id}
+Authorization: Bearer {tokenJWT}
 ```
 
 ## Estructura del Proyecto
@@ -89,11 +136,22 @@ src/main/java/com/aluracursos/forohub/
 └── infra/              # Capa de infraestructura
     ├── repository/      # Repositorios JPA
     └── security/       # Configuración de seguridad
+        ├── SecurityConfig.java
+        ├── SecurityFilter.java
+        ├── TokenService.java
+        └── DTOs de autenticación
 ```
+
+## Seguridad
+
+- **JWT**: Los tokens JWT se utilizan para la autenticación
+- **BCrypt**: Las contraseñas se encriptan con BCrypt
+- **Protección de endpoints**: Todos los endpoints excepto `/login` y `/usuarios` requieren autenticación
+- **Sesiones stateless**: No se mantienen sesiones en el servidor
 
 ## Próximos Pasos
 
-- [ ] Implementar autenticación con Spring Security
+- [ ] Implementar roles y permisos más granulares
 - [ ] Agregar validaciones más robustas
 - [ ] Implementar manejo de respuestas a tópicos
 - [ ] Agregar tests unitarios y de integración

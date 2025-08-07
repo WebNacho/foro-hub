@@ -1,9 +1,12 @@
 package com.aluracursos.forohub.infra.repository;
 
-import com.aluracursos.forohub.domain.usuario.Perfil;
+import com.aluracursos.forohub.domain.perfil.Perfil;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
+import java.util.Optional;
+
 @Repository
 public interface PerfilRepository extends JpaRepository<Perfil, Long> {
+    Optional<Perfil> findByPerfil(String perfil);
 }

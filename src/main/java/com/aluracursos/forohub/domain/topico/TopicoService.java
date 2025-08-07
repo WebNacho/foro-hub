@@ -2,6 +2,7 @@ package com.aluracursos.forohub.domain.topico;
 
 import com.aluracursos.forohub.domain.curso.Curso;
 import com.aluracursos.forohub.domain.usuario.Usuario;
+import com.aluracursos.forohub.domain.validaciones.ValidadorTituloRepetido;
 import com.aluracursos.forohub.infra.repository.CursoRepository;
 import com.aluracursos.forohub.infra.repository.TopicoRepository;
 import com.aluracursos.forohub.infra.repository.UsuarioRepository;
@@ -23,7 +24,13 @@ public class TopicoService {
     @Autowired
     private CursoRepository cursoRepository;
 
+    @Autowired
+    private ValidadorTituloRepetido validadorTituloRepetido;
+
     public TopicoResponseDTO registrarTopico(TopicoDTO topicoDTO) {
+        try {
+            validadorTituloRepetido.validar(topicoDTO);
+            
         Usuario usuario = usuarioRepository.findById(topicoDTO.usuarioId())
                 .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
 
@@ -33,20 +40,37 @@ public class TopicoService {
         Topico topico = new Topico(topicoDTO.titulo(), topicoDTO.mensaje(), curso);
         topico.setUsuario(usuario);
 
-        Topico topicoGuardado = topicoRepository.save(topico);
+        Topico topicoGuardado = topicoRepository.save(topico);   
 
-        return new TopicoResponseDTO(
-                topicoGuardado.getId(),
-                topicoGuardado.getTitulo(),
-                topicoGuardado.getMensaje(),
-                topicoGuardado.getFechaCreacion(),
-                topicoGuardado.getEstado(),
-                topicoGuardado.getUsuario().getNombre(),
-                topicoGuardado.getCurso().getCurso());
+        // return new TopicoResponseDTO(
+        //         topicoGuardado.getId(),
+        //         topicoGuardado.getTitulo(),
+        //         topicoGuardado.getMensaje(),
+        //         topicoGuardado.getFechaCreacion(),
+        //         topicoGuardado.getEstado(),
+        //         topicoGuardado.getUsuario().getNombre(),
+        //         topicoGuardado.getCurso().getCurso());
+
+        return convertirATopicoResponseDTO(topicoGuardado);
+
+        } catch (RuntimeException e) {
+                if (e.getMessage().startsWith("Ya existe un tópico")) {
+                        return topicoRepository.findByTitulo(topicoDTO.titulo())
+                                .map(this::convertirATopicoResponseDTO)
+                                .orElseThrow(() -> new RuntimeException("Error inesperado"));
+                    }
+                    throw e;
+        }
     }
 
     public List<TopicoResponseDTO> listarTodosLosTopicos() {
         return topicoRepository.findAll().stream()
+                .map(this::convertirATopicoResponseDTO)
+                .collect(Collectors.toList());
+    }
+
+    public List<TopicoResponseDTO> listarTop10PorFechaCreacion() {
+        return topicoRepository.findTop10ByOrderByFechaCreacionAsc().stream()
                 .map(this::convertirATopicoResponseDTO)
                 .collect(Collectors.toList());
     }

@@ -24,6 +24,7 @@ public class Topico {
     private Long id;
     private String titulo;
     private String mensaje;
+    @Column(name = "fechaCreacion")
     private LocalDateTime fechaCreacion = LocalDateTime.now();
     @Enumerated(EnumType.STRING)
     private TopicoEstado estado = TopicoEstado.UNANSWERED;

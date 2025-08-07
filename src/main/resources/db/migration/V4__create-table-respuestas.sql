@@ -4,7 +4,7 @@ CREATE TABLE respuestas (
     topico_id BIGINT NOT NULL,
     fechaCreacion DATETIME NOT NULL,
     usuario_id BIGINT NOT NULL,
-    solucion TEXT NOT NULL,
+    solucion boolean NOT NULL,
 
     PRIMARY KEY (id),
     CONSTRAINT fk_respuestas_topico_id FOREIGN KEY (topico_id) REFERENCES topicos(id),

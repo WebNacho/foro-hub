@@ -1,4 +1,4 @@
-package com.aluracursos.forohub.domain.usuario;
+package com.aluracursos.forohub.domain.perfil;
 
 import jakarta.persistence.*;
 import lombok.*;
@@ -11,13 +11,12 @@ import lombok.*;
 @Entity
 @Table(name = "perfiles")
 public class Perfil {
-    
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private String nombre;
-    
-    public Perfil(String nombre) {
-        this.nombre = nombre;
+    private String perfil;
+
+    public Perfil(String perfil) {
+        this.perfil = perfil;
     }
-} 
+}

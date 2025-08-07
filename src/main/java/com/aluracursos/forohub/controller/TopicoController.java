@@ -30,6 +30,12 @@ public class TopicoController {
         return ResponseEntity.ok(topicos);
     }
 
+    @GetMapping("/recientes")
+    public ResponseEntity<List<TopicoResponseDTO>> listarTopicosRecientes() {
+        List<TopicoResponseDTO> topicos = topicoService.listarTop10PorFechaCreacion();
+        return ResponseEntity.ok(topicos);
+    }
+
     @GetMapping("/{id}")
     public ResponseEntity<TopicoResponseDTO> detallarTopico(@PathVariable Long id) {
         TopicoResponseDTO topico = topicoService.detallarTopico(id);
